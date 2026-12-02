@@ -1,0 +1,10 @@
+# Serves this folder as-is. Edits to data/site.js or media/ show up on refresh, no rebuild.
+services:
+  portfolio:
+    image: nginx:alpine
+    container_name: portfolio
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    volumes:
+      - ./:/usr/share/nginx/html:ro
